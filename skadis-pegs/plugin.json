@@ -1,7 +1,7 @@
 {
   "id": "skadis-pegs",
   "name": "Skådis Pegs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Adds IKEA SKÅDIS pegboard pegs to the back face of a part, on the 40 mm staggered grid, and removes the ones you click.",
   "updates": {"github": "LoopingStudio/solidcraft-skadis-pegs"},
   "capabilities": ["commands@0.2"],

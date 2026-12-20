@@ -3,7 +3,7 @@
   "id": "skadis-pegs",
   "name": "Skådis Pegs",
   "kind": "plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "licence": "MIT",
   "min_app_version": "0.68.0",
   "summary": "Adds IKEA SKÅDIS pegboard pegs to a part on the 40 mm staggered grid, and removes the ones you click.",
