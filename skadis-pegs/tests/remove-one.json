@@ -1,0 +1,41 @@
+{
+  "entry": "remove",
+  "design": "with-staggered-grid.sc",
+  "params": {
+    "pegs": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          10,
+          -10,
+          67.4
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          9,
+          -3,
+          70
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "removed": 1
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 59338.98423462
+      }
+    }
+  }
+}

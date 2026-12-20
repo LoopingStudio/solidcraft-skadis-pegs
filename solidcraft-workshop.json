@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "skadis-pegs",
+  "name": "Skådis Pegs",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "licence": "MIT",
+  "min_app_version": "0.68.0",
+  "summary": "Adds IKEA SKÅDIS pegboard pegs to a part on the 40 mm staggered grid, and removes the ones you click.",
+  "description": "README.md",
+  "category": "organizers",
+  "tags": ["skadis", "pegboard", "ikea", "pegs", "wall-mount", "3d-printing"],
+  "permissions": ["commands:inspect", "commands:model", "commands:solid", "commands:timeline"],
+  "files": [
+    { "asset": "skadis-pegs.zip", "role": "package" },
+    { "path": "docs/staggered-grid.png", "role": "image" },
+    { "path": "docs/peg-profile.png", "role": "image" },
+    { "path": "docs/skips-notch.png", "role": "image" },
+    { "path": "docs/clamp-holder.png", "role": "image" }
+  ]
+}

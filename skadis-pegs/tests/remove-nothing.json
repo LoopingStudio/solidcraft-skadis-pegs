@@ -1,0 +1,22 @@
+{
+  "entry": "remove",
+  "design": "with-staggered-grid.sc",
+  "params": {
+    "pegs": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          30,
+          0,
+          70
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "error": "unsupported",
+    "message": "is not on a peg"
+  }
+}

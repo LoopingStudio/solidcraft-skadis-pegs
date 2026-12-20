@@ -1,0 +1,9 @@
+{
+  "entry": "remove",
+  "design": "legacy-french-pegs.sc",
+  "params": {"pegs": [{"type": "face", "body": "Bloc", "index": 0, "point": [10, -10, 67.4]}]},
+  "expect": {
+    "reply": {"result": {"removed": 1}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 59338.98423462}}
+  }
+}

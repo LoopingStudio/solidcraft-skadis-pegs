@@ -1,0 +1,31 @@
+{
+  "entry": "remove",
+  "design": "with-rotated-180.sc",
+  "params": {
+    "pegs": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          30,
+          -10,
+          12.6
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "removed": 1
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 58034.74605866
+      }
+    }
+  }
+}

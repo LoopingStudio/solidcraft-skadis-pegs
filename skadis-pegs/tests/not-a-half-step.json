@@ -1,0 +1,22 @@
+{
+  "entry": "add",
+  "design": "block.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 3,
+        "point": [
+          20,
+          0,
+          20
+        ]
+      }
+    ],
+    "columns": 1.25
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

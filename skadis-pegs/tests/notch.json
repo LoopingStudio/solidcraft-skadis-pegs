@@ -1,0 +1,33 @@
+{
+  "entry": "add",
+  "design": "block-notch.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 5,
+        "point": [
+          24.91,
+          0,
+          16.87
+        ]
+      }
+    ],
+    "columns": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "pegs": 4,
+        "skipped": 1
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 52138.98423462
+      }
+    }
+  }
+}

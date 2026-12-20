@@ -1,0 +1,41 @@
+{
+  "entry": "remove",
+  "design": "with-horizontal-face-90.sc",
+  "params": {
+    "pegs": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          12.6,
+          6,
+          90
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          52.6,
+          6,
+          90
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "removed": 2
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 57600
+      }
+    }
+  }
+}

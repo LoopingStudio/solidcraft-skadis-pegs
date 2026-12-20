@@ -1,0 +1,33 @@
+{
+  "entry": "add",
+  "design": "block.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 3,
+        "point": [
+          20,
+          0,
+          20
+        ]
+      }
+    ],
+    "columns": 1.5,
+    "rows": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "pegs": 3
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 58904.23817597
+      }
+    }
+  }
+}

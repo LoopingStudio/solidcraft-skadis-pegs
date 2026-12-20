@@ -1,0 +1,118 @@
+{
+  "id": "skadis-pegs",
+  "name": "Skådis Pegs",
+  "version": "1.0.0",
+  "description": "Adds IKEA SKÅDIS pegboard pegs to the back face of a part, on the 40 mm staggered grid, and removes the ones you click.",
+  "updates": {"github": "LoopingStudio/solidcraft-skadis-pegs"},
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "skadis-pegs.wasm",
+    "commands": [
+      "inspect.classify_points",
+      "model.body_features",
+      "model.edges",
+      "model.faces",
+      "solid.box",
+      "solid.chamfer",
+      "solid.fillet",
+      "timeline.group",
+      "timeline.inspect"
+    ],
+    "entries": [
+      {
+        "name": "add",
+        "effect": "edit",
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Skådis pegs"}],
+        "input_schema": {
+          "type": "object",
+          "title": "Add Skådis pegs",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "required": ["face"],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Back face",
+              "description": "The flat face that sits against the board. With “Centered on the clicked point”, click it where you want the pegs' centre",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {"version": 1, "accept": ["face"]}
+            },
+            "columns": {"type": "number", "title": "Columns", "description": "In half steps: 1.5 adds a column offset by 20 mm", "default": 1, "minimum": 1, "maximum": 10, "multipleOf": 0.5},
+            "rows": {"type": "number", "title": "Rows", "description": "In half steps: 1.5 adds a row offset by 20 mm", "default": 2, "minimum": 1, "maximum": 10, "multipleOf": 0.5},
+            "stagger": {"type": "boolean", "title": "Staggered", "description": "Fills the holes offset by 20 mm (the centre of each 40 mm square)", "default": true},
+            "half_column": {
+              "type": "string", "title": "Half column", "default": "right",
+              "oneOf": [
+                {"const": "right", "title": "On the right (facing the board)"},
+                {"const": "left", "title": "On the left (facing the board)"}
+              ],
+              "x-solidcraft-visible-when": {"all": [{"field": "stagger", "eq": true}, {"field": "columns", "in": [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5]}]}
+            },
+            "half_row": {
+              "type": "string", "title": "Half row", "default": "below",
+              "oneOf": [
+                {"const": "below", "title": "Below"},
+                {"const": "above", "title": "Above"}
+              ],
+              "x-solidcraft-visible-when": {"all": [{"field": "stagger", "eq": true}, {"field": "rows", "in": [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5]}]}
+            },
+            "position": {
+              "type": "string", "title": "Position", "default": "center",
+              "oneOf": [
+                {"const": "center", "title": "Centered on the face"},
+                {"const": "point", "title": "Centered on the clicked point"},
+                {"const": "left", "title": "Flush left (facing the board)"},
+                {"const": "right", "title": "Flush right (facing the board)"}
+              ]
+            },
+            "edge_offset": {"type": "number", "title": "Edge offset", "description": "Distance from the face's edge to the side of the nearest peg", "default": 0, "minimum": 0, "unit": "mm",
+                            "x-solidcraft-visible-when": {"field": "position", "in": ["left", "right"]}},
+            "rotation": {
+              "type": "string", "title": "Rotation", "default": "0",
+              "description": "Turns the pegs about the face normal, clockwise facing the board. Without rotation their up is +Z (+Y on a horizontal face).",
+              "oneOf": [
+                {"const": "0", "title": "0°"},
+                {"const": "90", "title": "90°"},
+                {"const": "180", "title": "180°"},
+                {"const": "270", "title": "270°"}
+              ]
+            },
+            "top_margin": {"type": "number", "title": "Top margin", "description": "From the top of the face to the top of the pegs", "default": 6, "minimum": 0.5, "unit": "mm",
+                           "x-solidcraft-visible-when": {"field": "position", "in": ["center", "left", "right"]}},
+            "pitch": {"type": "number", "title": "Grid pitch", "default": 40, "minimum": 10, "unit": "mm",
+                      "x-solidcraft-section": "Peg geometry", "x-solidcraft-section-open": false},
+            "width": {"type": "number", "title": "Width", "default": 4.7, "minimum": 1, "unit": "mm"},
+            "arm_height": {"type": "number", "title": "Arm height", "default": 6.5, "minimum": 1, "unit": "mm"},
+            "lip_drop": {"type": "number", "title": "Lip drop", "description": "How far the lip goes below the arm", "default": 6.5, "minimum": 0.5, "unit": "mm"},
+            "board_gap": {"type": "number", "title": "Board gap", "description": "Space between the part and the lip: the board's thickness", "default": 4.9, "minimum": 1, "unit": "mm"},
+            "lip_thickness": {"type": "number", "title": "Lip thickness", "default": 5.1, "minimum": 1, "unit": "mm"},
+            "top_fillet": {"type": "number", "title": "Top fillet", "default": 1.5, "minimum": 0, "unit": "mm"},
+            "bottom_fillet": {"type": "number", "title": "Bottom fillet", "default": 2.35, "minimum": 0, "unit": "mm"},
+            "lip_chamfer": {"type": "number", "title": "Lip lead-in chamfer", "description": "On the lip's inner face only, to ease it into the slot", "default": 1.5, "minimum": 0, "unit": "mm"}
+          }
+        }
+      },
+      {
+        "name": "remove",
+        "effect": "edit",
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Remove Skådis pegs"}],
+        "input_schema": {
+          "type": "object",
+          "title": "Remove Skådis pegs",
+          "required": ["pegs"],
+          "properties": {
+            "pegs": {
+              "type": "array",
+              "title": "Pegs to remove",
+              "description": "Click any face of each peg to take away",
+              "minItems": 1,
+              "x-solidcraft-selection": {"version": 1, "accept": ["face"]}
+            }
+          }
+        }
+      }
+    ],
+    "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+  }
+}

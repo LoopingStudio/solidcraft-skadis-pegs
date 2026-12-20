@@ -1,0 +1,22 @@
+{
+  "entry": "add",
+  "design": "block.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          5,
+          5,
+          80
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "error": "unsupported",
+    "message": "no peg lands"
+  }
+}
